@@ -1,0 +1,45 @@
+<div class="transformations-container">
+    <h1>Historie Naszych Przemian</h1>
+    <p class="subtitle">Wizualne dowody na to, że nasz plan działa. Znajdź swoją inspirację!</p>
+
+    <section class="gallery-section">
+
+        <div class="transformations-grid">
+            <mat-card *ngFor="let t of transformations; trackBy: trackByFn" class="transformation-card">
+
+                <mat-card-header>
+                    <mat-card-title>{{ t.clientName }}</mat-card-title>
+                    <mat-card-subtitle>{{ t.duration }} | {{ t.result }}</mat-card-subtitle>
+                </mat-card-header>
+
+                <mat-divider></mat-divider>
+
+                <div class="images-wrapper">
+                    <img [src]="t.beforeImg" alt="Przed ({{ t.clientName }})" loading="lazy"
+                        class="transform-img before-img">
+                    <img [src]="t.afterImg" alt="Po ({{ t.clientName }})" loading="lazy"
+                        class="transform-img after-img">
+                </div>
+
+                <mat-card-content class="review-content">
+                    <div class="rating">
+                        <mat-icon *ngFor="let star of [].constructor(t.rating)">star</mat-icon>
+                    </div>
+                    <p class="story-text">
+                        <mat-icon>format_quote</mat-icon> {{ t.story }}
+                    </p>
+                </mat-card-content>
+
+            </mat-card>
+        </div>
+    </section>
+
+    <mat-divider></mat-divider>
+
+    <div class="cta-area">
+        <h2>Chcesz, aby Twoja historia pojawiła się tutaj?</h2>
+        <button mat-raised-button (click)="scrollToSchedule()" color="accent" [style.fontSize]="'1.2rem'">
+            Rozpocznij Własną Transformację
+        </button>
+    </div>
+</div>

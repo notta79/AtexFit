@@ -1,0 +1,33 @@
+<app-header (scrollToSection)="onScroll($event)" class="main-header"></app-header>
+
+<main class="main-content" #mainScroller>
+    <section id="hero" class="page-section">
+        <app-hero (scrollToSection)="onScroll($event)"></app-hero>
+    </section>
+
+    <section id="achievements" class="page-section page-section-pt">
+        <app-achievements (scrollToSection)="onScroll($event)"></app-achievements>
+    </section>
+
+    <section id="transformations" class="page-section page-section-pt">
+        <app-transformations (scrollToSection)="onScroll($event)"></app-transformations>
+    </section>
+
+    <section id="gallery" class="page-section page-section-pt">
+        <app-gallery (scrollToSection)="onScroll($event)"></app-gallery>
+    </section>
+
+    <section id="about" class="page-section page-section-pt">
+        <app-about (scrollToSection)="onScroll($event)"></app-about>
+    </section>
+
+    <section id="book-training" class="page-section page-section-pt">
+        <app-schedule></app-schedule>
+    </section>
+
+    <section id="contacts" class="page-section">
+        <app-contacts></app-contacts>
+    </section>
+</main>
+
+<footer class="main-footer">© 2025 APEX FIT. All rights reserved.</footer>

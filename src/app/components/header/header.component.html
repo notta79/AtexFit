@@ -1,0 +1,32 @@
+<mat-toolbar class="header-container">
+    <div class="logo-area">
+        <img src="apex-fit-logo.svg" (click)="onLogoCliked()" alt="APEX FIT Logo" class="header-logo">
+    </div>
+
+    <button mat-icon-button class="menu-toggle" (click)="toggleMenu()">
+        <mat-icon>{{ isMenuOpen ? 'close' : 'menu' }}</mat-icon>
+    </button>
+
+    <ng-container *ngIf="activeSection$ | async as activeSection">
+        @if (activeSection) {
+        <nav class="nav-links desktop-nav">
+            @for(link of navLinks; track link.id) {
+            <a mat-button (click)="onLinkClick(link.id)" class="nav-button"
+                [ngClass]="{'active-link': activeSection === link.id}">
+                {{ link.label }}
+            </a>
+            }
+        </nav>
+        }
+    </ng-container>
+</mat-toolbar>
+
+@if(isMenuOpen){
+<nav class="mobile-menu-container">
+    @for(link of navLinks; track link.id) {
+    <a mat-button (click)="onLinkClick(link.id)" class="mobile-nav-link">
+        {{ link.label }}
+    </a>
+    }
+</nav>
+}

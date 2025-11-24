@@ -1,0 +1,36 @@
+<div class="achievements-container">
+    <h1>Osiągnięcia Zawodowe</h1>
+    <p class="subtitle">Moje doświadczenie w liczbach i dowody na profesjonalizm, którym Ci służę.</p>
+
+    <section class="metrics-section">
+        <div class="metrics-grid">
+            <mat-card *ngFor="let m of metrics" class="metric-card">
+                <mat-card-content>
+                    <mat-icon [color]="m.color" class="metric-icon">{{ m.icon }}</mat-icon>
+                    <div class="metric-value" [style.color]="'var(--mat-sys-color-' + m.color + ')'">{{ m.value }}</div>
+                    <div class="metric-label">{{ m.label }}</div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </section>
+
+    <mat-divider></mat-divider>
+
+    <section class="media-section">
+        <h2>Wyróżnienia i Publikacje</h2>
+        <p>Moja praca została doceniona w czołowych mediach branżowych.</p>
+        <div class="media-logos-grid">
+            <div *ngFor="let media of mediaLogos" class="media-logo-item">
+                <img [src]="media.logo" [alt]="media.name" class="media-logo" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-area">
+        <button mat-raised-button (click)="scrollToSchedule()" color="primary" [style.fontSize]="'1.2rem'">
+            Zacznij Tworzyć Swoje Osiągnięcia!
+        </button>
+    </div>
+
+    <mat-divider></mat-divider>
+</div>

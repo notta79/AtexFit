@@ -1,0 +1,117 @@
+.header-container {
+    background-color: var(--mat-sys-color-surface); 
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    height: 30px;
+    margin-right: 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    cursor: pointer; 
+}
+
+.nav-button {
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+        font-weight: 500; 
+        font-size: 0.95rem; 
+        text-transform: uppercase; 
+        letter-spacing: 0.5px;
+        color: var(--mat-sys-color-on-surface);
+        padding: 0 10px;
+        height: 40px; 
+        transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-button:hover{
+    color: var(--mat-sys-color-primary) !important; 
+    
+}
+
+.nav-button.active-link{
+    color: var(--mat-sys-color-primary) !important; 
+    font-weight: 700;
+    border-bottom: 2px solid var(--mat-sys-color-primary);
+}
+
+.desktop-nav a.mat-mdc-button {
+    &[mat-button] {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 500; 
+        font-size: 0.95rem; 
+        text-transform: uppercase; 
+        letter-spacing: 0.5px;
+        color: var(--mat-sys-color-on-surface);
+        padding: 0 10px;
+        height: 40px; 
+        transition: color 0.2s ease, background-color 0.2s ease;
+        &:hover {
+            color: var(--mat-sys-color-primary) !important;
+            background-color: rgba(var(--mat-sys-color-primary-rgb), 0.08);
+        }
+    }
+
+    &[mat-button]:hover {
+        color: var(--mat-sys-color-primary) !important;
+        background-color: rgba(var(--mat-sys-color-primary-rgb), 0.08);
+    }
+
+    &.active-link {
+        color: var(--mat-sys-color-primary) !important;
+        font-weight: 700;
+        border-bottom: 2px solid var(--mat-sys-color-primary);
+        padding-bottom: 6px;
+    }
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.mobile-menu-container {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    
+    background-color: var(--mat-sys-color-background); 
+    padding: 20px;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    
+    transition: transform 0.3s ease-in-out;
+}
+
+.mobile-nav-link {
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding: 10px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--mat-sys-color-divider);
+    color: var(--mat-sys-color-on-surface);
+}
+
+@media (max-width: 600px) {
+    .main-header {
+        padding: 0 10px;
+    }
+    
+    .desktop-nav {
+        display: none !important;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+}

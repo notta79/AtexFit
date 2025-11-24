@@ -1,0 +1,41 @@
+<div class="gallery-container">
+    <h1>Galeria Treningowa</h1>
+    <p class="subtitle">Zobacz, jak wygląda trening, atmosfera w naszym studio i różnorodność ćwiczeń.</p>
+
+    <section class="filters-section">
+        <mat-button-toggle-group name="categoryFilter" [(ngModel)]="selectedCategory" aria-label="Filter by Category"
+            class="filter-toggle-group">
+            <mat-button-toggle value="all">Wszystko</mat-button-toggle>
+            <mat-button-toggle value="personalne">Personalne</mat-button-toggle>
+            <mat-button-toggle value="grupowe">Grupowe</mat-button-toggle>
+            <mat-button-toggle value="outdoor">Outdoor</mat-button-toggle>
+            <mat-button-toggle value="sprzęt">Sprzęt</mat-button-toggle>
+        </mat-button-toggle-group>
+    </section>
+
+    <section class="images-section">
+        <div class="gallery-grid" [style.grid-template-columns]="'repeat(' + cols + ', 1fr)'">
+
+            <mat-card *ngFor="let item of filteredItems; trackBy: trackByFn" class="image-card">
+                <img [src]="item.url" [alt]="item.description" loading="lazy" class="gallery-image">
+
+                <mat-card-content class="image-overlay">
+                    <p>{{ item.description }}</p>
+                </mat-card-content>
+            </mat-card>
+
+        </div>
+
+        <div *ngIf="filteredItems.length === 0" class="no-results">
+            <mat-icon>sentiment_dissatisfied</mat-icon>
+            <p>Brak zdjęć w tej kategorii.</p>
+        </div>
+    </section>
+
+    <div class="cta-area">
+        <p>Zobacz siebie na kolejnym zdjęciu! Umów się na sesję.</p>
+        <button mat-raised-button (click)="scrollToSchedule()" color="accent" [style.fontSize]="'1.2rem'">
+            Umów Pierwszy Trening
+        </button>
+    </div>
+</div>

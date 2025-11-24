@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>Potwierdź Rezerwację</h2>
+
+<form [formGroup]="bookingForm">
+    <mat-dialog-content>
+        <p>Proszę podać Twoje dane kontaktowe w celu potwierdzenia terminu:</p>
+
+        <div class="slot-details-summary">
+            <p class="time">{{ data.time }} - {{ data.day }}</p>
+            <p class="title">{{ data.classTitle }}</p>
+            <p class="trainer">Trener: {{ data.trainer }}</p>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width-field">
+            <mat-label>Twoje Imię i Nazwisko</mat-label>
+            <input matInput formControlName="clientName" required>
+            <mat-error *ngIf="formControls['clientName'].invalid && formControls['clientName'].touched">
+                Imię jest wymagane.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width-field">
+            <mat-label>Numer Telefonu</mat-label>
+            <input matInput formControlName="clientPhone" required>
+            <mat-error *ngIf="formControls['clientPhone'].hasError('required') && formControls['clientPhone'].touched">
+                Numer telefonu jest wymagany.
+            </mat-error>
+            <mat-error *ngIf="formControls['clientPhone'].hasError('pattern')">
+                Wprowadź poprawne cyfry.
+            </mat-error>
+        </mat-form-field>
+
+        <p class="instruction">Po potwierdzeniu otrzymasz maila z linkiem do płatności.</p>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+        <button mat-button mat-dialog-close>Anuluj</button>
+        <button mat-raised-button color="primary" (click)="onConfirm()" [disabled]="bookingForm.invalid"
+            cdkFocusInitial>
+            POTWIERDŹ REZERWACJĘ
+        </button>
+    </mat-dialog-actions>
+</form>

@@ -1,0 +1,9 @@
+<svg width="180" height="40" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="180" height="40" fill="transparent"/>
+    
+    <text x="0" y="30" font-family="Oswald, sans-serif" font-size="30" fill="white" font-weight="700">APEX</text>
+    
+    <text x="85" y="30" font-family="Oswald, sans-serif" font-size="30" fill="#00BCD4" font-weight="700">FIT</text>
+    
+    <rect x="0" y="35" width="120" height="3" fill="#00BCD4"/>
+</svg>

@@ -1,0 +1,132 @@
+.achievements-container {
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--mat-sys-color-primary);
+    font-family: 'Oswald', sans-serif;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.subtitle, .media-section p {
+    margin-bottom: 40px;
+    color: var(--mat-sys-color-on-surface);
+}
+
+.metrics-section {
+    padding: 40px 0;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px;
+}
+
+.metric-card {
+    padding: 20px;
+    text-align: center;
+    background-color: var(--mat-sys-color-surface); 
+}
+
+.metric-icon {
+    font-size: 3rem;
+    width: 3rem;
+    height: 3rem;
+}
+
+.metric-value {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 5px 0;
+}
+
+.metric-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--mat-sys-color-on-surface);
+}
+
+.media-section {
+    padding: 40px 0;
+}
+
+.media-logos-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+.media-logo {
+    max-width: 150px;
+    height: auto;
+    opacity: 0.5;
+    filter: grayscale(100%);
+    transition: opacity 0.3s ease;
+    
+    &:hover {
+        opacity: 1;
+        filter: none;
+    }
+}
+
+.projects-section {
+    padding: 40px 0;
+}
+
+.mat-mdc-list-item {
+    border-bottom: 1px dashed var(--mat-sys-color-divider);
+    padding: 10px 0;
+}
+
+.mat-mdc-list-item-line {
+    font-style: italic;
+    white-space: normal;
+}
+
+.cta-area {
+    padding-bottom: 60px;
+}
+
+@media (max-width: 768px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .achievements-container {
+        padding: 30px 10px;
+    }
+    .metrics-grid {
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+    
+    .metric-value {
+        font-size: 2.8rem;
+    }
+    .metric-label {
+        font-size: 1rem;
+    }
+    
+    .media-logo {
+        max-width: 100px; 
+    }
+}

@@ -1,0 +1,172 @@
+.about-me-container {
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-family: 'Oswald', sans-serif;
+}
+h2 {
+    font-size: 1.5rem;
+    margin-top: 5px;
+    color: var(--mat-sys-color-primary);
+}
+h3 {
+    font-family: 'Oswald', sans-serif;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.bio-card {
+    padding: 40px;
+    margin-bottom: 40px;
+    background-color: var(--mat-sys-color-background);
+    border-radius: 12px;
+
+}
+
+.bio-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+}
+
+.profile-photo {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.text-area p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.quote-box {
+    margin-top: 20px;
+    padding: 10px;
+    border-left: 3px solid var(--mat-sys-color-accent);
+    color: var(--mat-sys-color-on-surface);
+    font-style: italic;
+    
+    mat-icon {
+        margin-right: 5px;
+        vertical-align: middle;
+    }
+}
+
+.qualifications-section {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.qualifications-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.qualification-card {
+    flex: 1; 
+    max-width: 300px;
+    padding: 20px;
+    text-align: center;
+    
+    mat-icon {
+        font-size: 3rem;
+        width: 3rem;
+        height: 3rem;
+        margin-bottom: 10px;
+    }
+}
+
+.process-section {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.mat-mdc-list-item {
+    border-bottom: 1px solid var(--mat-sys-color-divider);
+    padding: 15px 0;
+    
+    .mat-mdc-list-item-icon {
+        font-size: 1.5rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        line-height: 1.5rem;
+        text-align: center;
+        margin-right: 15px;
+    }
+    .mat-mdc-list-item-line {
+        font-weight: 600;
+        color: var(--mat-sys-color-primary);
+        white-space: normal !important;
+        
+        overflow: visible !important;
+        text-overflow: clip !important;
+        
+        height: auto !important; 
+        align-self:normal;
+    }
+}
+
+.mat-mdc-list-item.mdc-list-item--with-leading-avatar.mdc-list-item--with-two-lines, .mat-mdc-list-item.mdc-list-item--with-leading-checkbox.mdc-list-item--with-two-lines, .mat-mdc-list-item.mdc-list-item--with-leading-icon.mdc-list-item--with-two-lines {
+    height: 100% !important;
+}
+
+
+.cta-area {
+    text-align: center;
+}
+@media (max-width: 420px) {
+    .about-me-container {
+        padding: 30px 10px;
+    }
+    
+    h1 {
+        font-size: 2rem; 
+    }
+    h2 {
+        font-size: 1.2rem; 
+    }
+    
+    .bio-content-grid {
+        grid-template-columns: 1fr;
+        gap: 20px; 
+    }
+    
+    .profile-photo {
+        max-height: 250px;
+        margin: 0 auto;
+        display: block;
+    }
+    
+    .qualifications-grid {
+        flex-direction: column; 
+        gap: 15px; 
+    }
+
+    .qualification-card {
+        max-width: 100%;
+    }
+    
+    .mat-mdc-list-item {
+        padding: 10px 0;
+    }
+
+    mat-icon {
+        display: none;
+    }
+
+    .process-section {
+        padding: 0;
+    }
+}

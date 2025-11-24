@@ -1,0 +1,61 @@
+<div class="contact-page-container">
+    <h1>Skontaktuj Się Ze Mną</h1>
+    <p class="subtitle">Znajdź idealny sposób na rozpoczęcie swojej transformacji.</p>
+    <div class="contact-grid">
+        <mat-card class="form-card">
+            <h2>Wyślij Zapytanie</h2>
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+                <mat-form-field appearance="outline">
+                    <mat-label>Imię i Nazwisko</mat-label>
+                    <input matInput formControlName="name">
+                    <mat-error *ngIf="formControl['name'].invalid && formControl['name'].touched">
+                        To pole jest wymagane i musi zawierać co najmniej 3 znaki.
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Email</mat-label>
+                    <input matInput type="email" formControlName="email">
+                    <mat-error *ngIf="formControl['email'].invalid && formControl['email'].touched">
+                        Proszę podać prawidłowy adres e-mail.
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Twoja wiadomość</mat-label>
+                    <textarea matInput rows="4" formControlName="message"></textarea>
+                </mat-form-field>
+
+                <button mat-raised-button color="primary" type="submit" class="submit-button"
+                    [disabled]="contactForm.invalid">
+                    Wyślij
+                </button>
+            </form>
+        </mat-card>
+
+        <div class="details-column">
+            <mat-card class="info-card">
+                <h3>Dane Kontaktowe</h3>
+                <div class="inline-container"><mat-icon color="primary">phone</mat-icon>+48 999 999 999</div>
+                <div class="inline-container"><mat-icon color="primary">mail</mat-icon>kontakt&#64;apexfit.pl</div>
+                <div class="inline-container"><mat-icon color="primary">schedule</mat-icon>Pn-Pt: 8:00 - 20:00</div>
+                <div class="inline-container"><mat-icon color="primary">place</mat-icon>Ul. Sportowa 5, Warszawa</div>
+            </mat-card>
+
+            <mat-card class="social-card">
+                <h3>Social Media</h3>
+                <div class="social-links-container">
+                    <a href="https://instagram.com" target="_blank" mat-raised-button class="social-btn">
+                        <mat-icon svgIcon="instagram"></mat-icon>
+                        Instagram
+                    </a>
+
+                    <a href="https://facebook.com/" target="_blank" mat-raised-button class="social-btn">
+                        <mat-icon svgIcon="facebook"></mat-icon>
+                        Facebook
+                    </a>
+                </div>
+            </mat-card>
+        </div>
+    </div>
+</div>

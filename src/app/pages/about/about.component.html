@@ -1,0 +1,67 @@
+<div class="about-me-container">
+
+    <mat-card class="bio-card">
+        <div class="bio-content-grid">
+
+            <div class="image-area">
+                <img src="photo.png" alt="Trenerka Personalna" class="profile-photo">
+            </div>
+
+            <div class="text-area">
+                <h1>Cześć, jestem Oliwia!</h1>
+                <h2 [style.color]="'var(--mat-sys-color-primary)'">Zbudujmy Twoją szczytową formę.</h2>
+
+                <p>
+                    Nazywam się Oliwia i jestem certyfikowanym trenerem personalnym z 8-letnim doświadczeniem.
+                    **Nie wierzę w szybkie, wyczerpujące diety i chwilowe metamorfozy.** Moja misja to nauczyć Cię
+                    **efektywnego treningu funkcjonalnego** oraz zdrowych nawyków, które zostaną z Tobą na zawsze.
+                    Skupiam się na technice, mobilności i zapobieganiu kontuzjom.
+                </p>
+                <p>
+                    Od lat pomagam klientom przełamać stagnację – od powrotu do sprawności po kontuzjach, po osiągnięcie
+                    wymarzonej sylwetki. Jeśli szukasz trenera, który zapewni Ci **indywidualny plan**, wsparcie i
+                    wiedzę, byś stał się niezależny i pewny siebie w świecie fitnessu, to trafiłeś idealnie.
+                </p>
+
+                <div class="quote-box">
+                    <mat-icon color="accent">format_quote</mat-icon>
+                    <span>"Ruch to podstawa życia. Zbudujmy Twoją siłę od fundamentów!"</span>
+                </div>
+            </div>
+        </div>
+    </mat-card>
+
+    <mat-divider></mat-divider>
+
+    <section class="qualifications-section">
+        <h2>Moje Kwalifikacje i Specjalizacje</h2>
+        <div class="qualifications-grid">
+            <mat-card *ngFor="let item of qualifications" class="qualification-card">
+                <mat-icon [color]="'primary'">{{ item.icon }}</mat-icon>
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.desc }}</p>
+            </mat-card>
+        </div>
+    </section>
+
+    <mat-divider></mat-divider>
+
+    <section class="process-section">
+        <h2>Nasza Metodologia Krok Po Kroku</h2>
+        <mat-list>
+            <mat-list-item *ngFor="let step of processSteps; index as i" class="process-step">
+                <mat-icon matListItemIcon [color]="'accent'">{{ i + 1 }}</mat-icon>
+                <div matListItemTitle>{{ step.title }}</div>
+                <div matListItemLine>{{ step.desc }}</div>
+            </mat-list-item>
+        </mat-list>
+    </section>
+
+    <div class="cta-area">
+        <p>Gotowy na rozpoczęcie swojej transformacji?</p>
+        <button mat-raised-button (click)="scrollToSchedule()" color="accent" [style.fontSize]="'1.2rem'">
+            Rozpocznij Bezpłatną Konsultację
+        </button>
+    </div>
+
+</div>
